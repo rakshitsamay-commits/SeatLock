@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeatLock · Cinema tickets</title>
+  <link rel="icon" href="/static/ticket.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="/static/ticket.svg" alt="" width="37" height="37">SeatLock</div>
+      <button id="guide" class="quiet">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .8-1.5 1-1.5 2.5m0 3v.1"/></svg>
+        How it works
+      </button>
+      <a href="/docs" class="quiet" target="_blank" rel="noopener">API docs
+        <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="heading">
+      <h1>Now showing</h1>
+      <span class="venue">
+        <svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Aurora Cinemas, Mumbai
+      </span>
+    </div>
+    <div id="movies" role="group" aria-label="Movies"></div>
+    <div class="schedule">
+      <h2><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Showtime</h2>
+      <div id="times" role="group" aria-label="Showtime"></div>
+    </div>
+    <div id="warning" role="alert" hidden></div>
+    <div class="booking">
+      <section class="panel auditorium">
+        <div class="heading">
+          <h2>Choose your seat</h2>
+          <span class="availability" id="availability">Connecting…</span>
+        </div>
+        <div class="screen" aria-hidden="true">
+          <svg viewBox="0 0 520 60" preserveAspectRatio="none">
+            <defs><linearGradient id="beam" x2="0" y2="1">
+              <stop stop-color="#93adff" stop-opacity=".26"/><stop offset="1" stop-color="#93adff" stop-opacity="0"/>
+            </linearGradient></defs>
+            <path d="M14 17 Q260 -8 506 17 L520 60H0Z" fill="url(#beam)" stroke="none"/>
+            <path d="M14 17 Q260 -8 506 17" stroke="#d3dfff" stroke-width="3"/>
+          </svg>
+          <span>Screen</span>
+        </div>
+        <div id="map" role="group" aria-label="Seat map"></div>
+        <div class="legend">
+          <span><i class="chair"></i>Available</span>
+          <span><i class="chair SELECTED"></i>Selected</span>
+          <span><i class="chair HELD"></i>Held</span>
+          <span><i class="chair CONFIRMED"></i>Confirmed</span>
+        </div>
+      </section>
+
+      <aside class="panel summary">
+        <h2>
+          <svg viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 6v2m0 3v2m0 3v2"/></svg>
+          Booking summary
+        </h2>
+        <dl>
+          <dt>Movie</dt><dd id="movie">—</dd>
+          <dt>Showtime</dt><dd id="time">—</dd>
+          <dt>Screen</dt><dd id="screen">—</dd>
+          <dt>Seat</dt><dd id="seat">Select a seat</dd>
+        </dl>
+        <div class="tear"></div>
+        <div class="total">Ticket price <strong id="price">—</strong></div>
+        <div class="actions">
+          <p id="hint"></p>
+          <p id="message" role="status"></p>
+          <p id="receipt" hidden>Booking ID <strong id="booking-id"></strong></p>
+          <button id="confirm" class="primary" disabled>Confirm booking</button>
+          <button id="cancel" class="quiet" hidden>Cancel reservation</button>
+          <button id="retry" class="primary" hidden>Retry request</button>
+          <button id="another" class="primary" hidden>Book another seat</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <dialog id="help" aria-labelledby="instructions">
+    <h2 id="instructions">How it works</h2>
+    <ol>
+      <li>Choose a film and showtime. Each screening has its own seat map.</li>
+      <li>Pick one available seat to hold it. Stay on this page to keep your private token.</li>
+      <li>Confirm before the timer ends or cancel to release the seat. A confirmed booking is final.</li>
+    </ol>
+    <p>This is a local demo with a fictional cinema and fixed showtimes. No payment is collected.</p>
+    <form method="dialog"><button class="primary">Got it</button></form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,9 @@
+workload,clients,requests,success,conflicts,unexpected,avg_ms,median_ms,p95_ms,requests_per_sec,python,os,sqlite,journal
+same,10,10,1,9,0,92.57,82.88,207.02,48.05,3.13.7,Windows,3.50.4,delete
+same,25,25,1,24,0,435.11,233.13,1252.83,18.35,3.13.7,Windows,3.50.4,delete
+same,50,50,1,49,0,738.14,456.2,2105.38,21.53,3.13.7,Windows,3.50.4,delete
+same,100,100,1,99,0,959.78,748.52,2459.37,34.5,3.13.7,Windows,3.50.4,delete
+distributed,10,10,10,0,0,93.27,96.96,160.76,61.57,3.13.7,Windows,3.50.4,delete
+distributed,25,25,25,0,0,391.18,206.12,1156.9,19.67,3.13.7,Windows,3.50.4,delete
+distributed,50,50,50,0,0,951.31,704.78,2570.13,17.92,3.13.7,Windows,3.50.4,delete
+distributed,100,100,100,0,0,1255.48,750.35,3452.67,24.93,3.13.7,Windows,3.50.4,delete
